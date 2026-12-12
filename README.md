@@ -1,5 +1,7 @@
 # JGL - Java Games Launcher (Nintendo 3DS)
 
+**Français** | [English](README.en.md)
+
 Lance des jeux Java de téléphone (J2ME / MIDP 2.0, fichiers `.jar`) sur Nintendo 3DS.
 
 **Projet open source**, sous licence MIT (voir `LICENSE`) : chacun peut utiliser, modifier et partager le code librement. Les contributions sont les bienvenues.
