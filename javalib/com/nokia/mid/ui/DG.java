@@ -1,0 +1,19 @@
+package com.nokia.mid.ui;
+import javax.microedition.lcdui.*;
+class DG implements DirectGraphics {
+    private final Graphics g; private int alpha = 255; DG(Graphics g) { this.g = g; }
+    private static int tr(int m) { boolean h = (m & FLIP_HORIZONTAL) != 0, v = (m & FLIP_VERTICAL) != 0; switch (m & 0xfff) { case 90: return h ? v ? 5 : 7 : v ? 4 : 6; case 180: return h ? v ? 0 : 1 : v ? 2 : 3; case 270: return h ? v ? 6 : 4 : v ? 7 : 5; } return h ? v ? 3 : 2 : v ? 1 : 0; }
+    public void setARGBColor(int c) { alpha = c >>> 24; g.jglARGB(c); }
+    public void drawImage(Image i, int x, int y, int a, int m) { g.drawRegion(i, 0, 0, i.getWidth(), i.getHeight(), tr(m), x, y, a); }
+    public void drawTriangle(int a, int b, int c, int d, int e, int f, int col) { g.jglARGB(col); g.drawLine(a, b, c, d); g.drawLine(c, d, e, f); g.drawLine(e, f, a, b); }
+    public void fillTriangle(int a, int b, int c, int d, int e, int f, int col) { g.jglARGB(col); g.fillTriangle(a, b, c, d, e, f); }
+    public void drawPolygon(int[] x, int xo, int[] y, int yo, int n, int c) { g.jglARGB(c); for (int i = 0; i < n; i++) g.drawLine(x[xo + i], y[yo + i], x[xo + (i + 1) % n], y[yo + (i + 1) % n]); }
+    public void fillPolygon(int[] x, int xo, int[] y, int yo, int n, int c) { g.jglARGB(c); for (int i = 1; i < n - 1; i++) g.fillTriangle(x[xo], y[yo], x[xo + i], y[yo + i], x[xo + i + 1], y[yo + i + 1]); }
+    private void put(int[] d, int w, int h, int x, int y, int m) { if (w > 0 && h > 0) g.drawRegion(Image.createRGBImage(d, w, h, true), 0, 0, w, h, tr(m), x, y, 0); }
+    public void drawPixels(byte[] p, byte[] m, int o, int s, int x, int y, int w, int h, int man, int f) { int[] d = new int[w * h]; for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { int k, b; if (f == TYPE_BYTE_1_GRAY_VERTICAL) { k = (j >> 3) * s + i; b = 1 << (j & 7); } else { int q = o + j * s + i; k = q >> 3; b = 128 >> (q & 7); } boolean on = (p[k] & b) != 0, vis = m == null || (m[k] & b) != 0; d[j * w + i] = !vis ? 0 : on ? 0xff000000 : 0xffffffff; } put(d, w, h, x, y, man); }
+    public void drawPixels(short[] p, boolean t, int o, int s, int x, int y, int w, int h, int man, int f) { int[] d = new int[w * h]; for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { int v = p[o + j * s + i] & 0xffff, a = 255, r, gg, b; switch (f) { case 565: r = (v >> 11) * 255 / 31; gg = (v >> 5 & 63) * 255 / 63; b = (v & 31) * 255 / 31; break; case 555: case 1555: if (f == 1555) a = (v & 0x8000) != 0 ? 255 : 0; r = (v >> 10 & 31) * 255 / 31; gg = (v >> 5 & 31) * 255 / 31; b = (v & 31) * 255 / 31; break; default: if (f == 4444) a = (v >> 12) * 17; r = (v >> 8 & 15) * 17; gg = (v >> 4 & 15) * 17; b = (v & 15) * 17; } d[j * w + i] = (t ? a : 255) << 24 | r << 16 | gg << 8 | b; } put(d, w, h, x, y, man); }
+    public void drawPixels(int[] p, boolean t, int o, int s, int x, int y, int w, int h, int man, int f) { int[] d = new int[w * h]; for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { int v = p[o + j * s + i]; d[j * w + i] = t && f == TYPE_INT_8888_ARGB ? v : v | 0xff000000; } put(d, w, h, x, y, man); }
+    public void getPixels(short[] p, int o, int s, int x, int y, int w, int h, int f) { int[] d = new int[w * h]; g.jglRead(d, x, y, w, h); for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { int v = d[j * w + i], a = v >>> 24, r = v >> 16 & 255, gg = v >> 8 & 255, b = v & 255; p[o + j * s + i] = (short) (f == 565 ? (r >> 3) << 11 | (gg >> 2) << 5 | b >> 3 : f == 555 || f == 1555 ? (a >> 7) << 15 | (r >> 3) << 10 | (gg >> 3) << 5 | b >> 3 : (a >> 4) << 12 | (r >> 4) << 8 | (gg >> 4) << 4 | b >> 4); } }
+    public void getPixels(int[] p, int o, int s, int x, int y, int w, int h, int f) { int[] d = new int[w * h]; g.jglRead(d, x, y, w, h); for (int j = 0; j < h; j++) System.arraycopy(d, j * w, p, o + j * s, w); }
+    public int getNativePixelFormat() { return TYPE_USHORT_4444_ARGB; } public int getAlphaComponent() { return alpha; }
+}

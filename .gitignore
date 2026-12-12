@@ -1,0 +1,15 @@
+# fichiers de compilation
+build/
+host/out/
+host/jgl/
+*.elf
+*.smdh
+/JGL.3dsx
+# outils externes (a telecharger, voir README)
+tools/*.exe
+# jeux et copie pour la carte SD : jamais dans le depot
+JGL pour 3DS/
+*.jar
+!dist/demo.jar
+!romfs/classes.jar
+*.zip

@@ -1,0 +1,2 @@
+package java.util;
+public class Date { private long t; public Date() { t = System.currentTimeMillis(); } public Date(long l) { t = l; } public long getTime() { return t; } public void setTime(long l) { t = l; } public boolean equals(Object o) { return o instanceof Date && ((Date) o).t == t; } public int hashCode() { return (int) (t ^ t >>> 32); } public String toString() { return Calendar.fmt(t); } }

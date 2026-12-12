@@ -1,0 +1,2 @@
+package java.util;
+public class TimeZone { private static final TimeZone Z = new TimeZone(); public static TimeZone getDefault() { return Z; } public static TimeZone getTimeZone(String s) { return Z; } public int getRawOffset() { return 0; } public boolean useDaylightTime() { return false; } public String getID() { return "GMT"; } public static String[] getAvailableIDs() { return new String[]{"GMT"}; } public int getOffset(int e, int y, int m, int d, int w, int ms) { return 0; } }

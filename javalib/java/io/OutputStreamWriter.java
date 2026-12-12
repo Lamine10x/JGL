@@ -1,0 +1,2 @@
+package java.io;
+public class OutputStreamWriter extends Writer { private OutputStream o; private String e = "ISO-8859-1"; public OutputStreamWriter(OutputStream o) { this.o = o; } public OutputStreamWriter(OutputStream o, String e) throws UnsupportedEncodingException { this.o = o; this.e = e; } public void write(char[] c, int f, int n) throws IOException { o.write(new String(c, f, n).getBytes(e)); } public void flush() throws IOException { o.flush(); } public void close() throws IOException { o.close(); } }

@@ -1,0 +1,4 @@
+package javax.microedition.lcdui.game;
+import javax.microedition.lcdui.Graphics;
+public class LayerManager { private final java.util.Vector v = new java.util.Vector(); private int x, y, w = 0x3fffffff, h = 0x3fffffff; public void append(Layer l) { v.removeElement(l); v.addElement(l); } public void insert(Layer l, int i) { v.removeElement(l); v.insertElementAt(l, i); } public void remove(Layer l) { v.removeElement(l); } public Layer getLayerAt(int i) { return (Layer) v.elementAt(i); } public int getSize() { return v.size(); } public void setViewWindow(int a, int b, int c, int d) { x = a; y = b; w = c; h = d; }
+    public void paint(Graphics g, int px, int py) { int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight(); g.clipRect(px, py, w, h); g.translate(px - x, py - y); for (int i = v.size() - 1; i >= 0; i--) { Layer l = getLayerAt(i); if (l.vis) l.paint(g); } g.translate(x - px, y - py); g.setClip(cx, cy, cw, ch); } }

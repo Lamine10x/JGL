@@ -1,0 +1,9 @@
+package javax.microedition.lcdui;
+public class TextField extends Item {
+    public static final int ANY = 0, EMAILADDR = 1, NUMERIC = 2, PHONENUMBER = 3, URL = 4, DECIMAL = 5, PASSWORD = 0x10000, UNEDITABLE = 0x20000, SENSITIVE = 0x40000, NON_PREDICTIVE = 0x80000, INITIAL_CAPS_WORD = 0x100000, INITIAL_CAPS_SENTENCE = 0x200000, CONSTRAINT_MASK = 0xffff;
+    String t; int max, c; public TextField(String l, String s, int m, int c) { label = l; t = s == null ? "" : s; max = m; this.c = c; }
+    public String getString() { return t; } public void setString(String s) { t = s == null ? "" : s; upd(); } public int size() { return t.length(); } public int getMaxSize() { return max; } public int setMaxSize(int m) { return max = m; } public int getConstraints() { return c; } public void setConstraints(int k) { c = k; } public void setInitialInputMode(String s) {} public int getCaretPosition() { return t.length(); } public void insert(String s, int p) { t = t.substring(0, p) + s + t.substring(p); upd(); } public void delete(int o, int n) { t = t.substring(0, o) + t.substring(o + n); upd(); } public int getChars(char[] d) { t.getChars(0, t.length(), d, 0); return t.length(); }
+    boolean focus() { return true; } int bodyH(int w) { return Screen.F.getHeight() + 6; }
+    void body(Graphics g, int x, int y, int w, boolean f) { g.setColor(0xffffff); g.fillRect(x, y, w, bodyH(w)); g.setColor(f ? 0x2f74c0 : 0x888888); g.drawRect(x, y, w - 1, bodyH(w) - 1); g.setColor(0); String s = t; if ((c & PASSWORD) != 0) { StringBuffer b = new StringBuffer(); for (int i = 0; i < t.length(); i++) b.append('*'); s = b.toString(); } g.drawString(s, x + 3, y + 3, 0); }
+    boolean key(int k) { if (k != -5 || (c & UNEDITABLE) != 0) return false; String s = jgl.Native.input(label == null ? "" : label, t, max, c); if (s != null) { t = s.length() > max ? s.substring(0, max) : s; changed(); } return true; }
+}
