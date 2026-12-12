@@ -23,7 +23,7 @@ Il faut une console avec un firmware modifié (Luma3DS).
 
 ## Installer
 
-1. Copier `dist/JGL.cia` sur la carte SD et l'installer avec FBI. Pour le Homebrew Launcher, copier plutôt `dist/JGL.3dsx` dans `/3ds/`.
+1. Télécharger `JGL.cia` dans les [Releases](https://github.com/Lamine10x/JGL/releases/latest) (ou prendre `dist/JGL.cia`), le copier sur la carte SD et l'installer avec FBI. Pour le Homebrew Launcher, copier plutôt `dist/JGL.3dsx` dans `/3ds/`.
 2. Copier les jeux `.jar` dans `/jgl/games/` (commencer par `dist/demo.jar`).
 3. Ouvrir JGL depuis le menu HOME.
 
